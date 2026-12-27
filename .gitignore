@@ -1,0 +1,18 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Logs & temp files
+*.log
+npm-debug.log*
+.cache/
+
+# Environment & local artifacts
+.env
+.env.local
+.vercel/
+node_modules/

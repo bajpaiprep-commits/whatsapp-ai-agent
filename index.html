@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Chatterdesk — WhatsApp AI Revenue Agent</title>
+  <meta
+    name="description"
+    content="Chatterdesk is a calm operational desk for WhatsApp AI revenue teams. Start with a ₹25,000 30-day pilot (1,000 AI conversations), scale on ₹12,000/mo + ₹0.85/extra conversation, and expand with Voice AI, CRM sync, and sales analytics."
+  />
+  <meta name="theme-color" content="#0B6E4F" />
+  <link
+    rel="icon"
+    type="image/svg+xml"
+    href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230B6E4F'/%3E%3Cpath d='M9 10.5A2.5 2.5 0 0 1 11.5 8h9A2.5 2.5 0 0 1 23 10.5v7A2.5 2.5 0 0 1 20.5 20H14l-4.2 3.5c-.35.29-.8.04-.8-.4V10.5Z' fill='none' stroke='%23FFFFFF' stroke-width='2' stroke-linejoin='round'/%3E%3Ccircle cx='13.5' cy='14' r='1.3' fill='%23FFFFFF'/%3E%3Ccircle cx='18.5' cy='14' r='1.3' fill='%23FFFFFF'/%3E%3C/svg%3E"
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell" id="app-shell">
+    <!-- Left Navigation Rail -->
+    <aside class="sidebar" id="sidebar" aria-label="Primary navigation">
+      <div class="sidebar-brand">
+        <a href="#inbox" class="brand-link" data-nav="inbox" id="brand-home-link">
+          <span class="brand-mark" aria-hidden="true">
+            <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+              <rect width="32" height="32" rx="8" fill="#0B6E4F" />
+              <path
+                d="M9 10.8C9 9.2536 10.2536 8 11.8 8H20.2C21.7464 8 23 9.2536 23 10.8V17.2C23 18.7464 21.7464 20 20.2 20H14.1L9.92 23.48C9.5 23.83 9 23.53 9 22.98V10.8Z"
+                stroke="#FFFFFF"
+                stroke-width="2"
+                stroke-linejoin="round"
+              />
+              <circle cx="13.5" cy="14" r="1.35" fill="#FFFFFF" />
+              <circle cx="18.5" cy="14" r="1.35" fill="#FFFFFF" />
+            </svg>
+          </span>
+          <span class="brand-text">
+            <span class="brand-name">Chatterdesk</span>
+            <span class="brand-subtitle">WhatsApp AI Agent</span>
+          </span>
+        </a>
+        <button
+          type="button"
+          class="icon-btn sidebar-close-btn"
+          id="sidebar-close-btn"
+          aria-label="Close navigation menu"
+        >
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <nav class="sidebar-nav" aria-label="Workspace views">
+        <button type="button" class="nav-item active" data-nav="inbox" id="nav-inbox" aria-current="page">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+          </svg>
+          <span>Live Inbox</span>
+          <span class="nav-badge nav-badge-amber" id="nav-handoff-badge" title="Needs human handoff">2</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="pipeline" id="nav-pipeline">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="3" y="4" width="5" height="16" rx="1.2" />
+            <rect x="10" y="4" width="5" height="11" rx="1.2" />
+            <rect x="17" y="4" width="4" height="14" rx="1.2" />
+          </svg>
+          <span>Leads Pipeline</span>
+          <span class="nav-badge" id="nav-pipeline-badge">7</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="broadcasts" id="nav-broadcasts">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 2 11 13" />
+            <path d="m22 2-7 20-4-9-9-4Z" />
+          </svg>
+          <span>Broadcasts</span>
+          <span class="nav-badge" id="nav-broadcasts-badge">3</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="playbook" id="nav-playbook">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20" />
+            <path d="M8 7h8M8 11h6" />
+          </svg>
+          <span>AI Playbook</span>
+        </button>
+
+        <button type="button" class="nav-item" data-nav="pricing" id="nav-pricing">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+          </svg>
+          <span>Pricing &amp; Pilot</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="plan-card" id="sidebar-plan-card">
+          <div class="plan-card-label">Commercial Model</div>
+          <div class="plan-card-title" id="sidebar-pilot-summary">Pilot: ₹25,000 / 30 days</div>
+          <div class="plan-card-sub" id="sidebar-plan-summary">1,000 AI convs · then ₹12,000/mo + ₹0.85/extra</div>
+          <div class="plan-card-expansion">Expansion: Voice AI · CRM · Analytics</div>
+          <button type="button" class="btn btn-primary btn-sm btn-full" id="sidebar-start-pilot-btn">
+            Start 30-Day Pilot
+          </button>
+        </div>
+
+        <div class="sidebar-utilities">
+          <button type="button" class="utility-btn" id="sidebar-export-csv-btn" title="Export leads pipeline as CSV">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+              <polyline points="7 10 12 15 17 10" />
+              <line x1="12" y1="15" x2="12" y2="3" />
+            </svg>
+            <span>CSV Export</span>
+          </button>
+          <button type="button" class="utility-btn utility-btn-muted" id="reset-demo-btn" title="Restore original demo conversations and leads">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+              <path d="M3 3v5h5" />
+            </svg>
+            <span>Reset Demo</span>
+          </button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="sidebar-backdrop" id="sidebar-backdrop" hidden></div>
+
+    <!-- Main Workspace Area -->
+    <div class="workspace">
+      <header class="topbar" id="topbar">
+        <div class="topbar-left">
+          <button
+            type="button"
+            class="icon-btn mobile-menu-btn"
+            id="mobile-menu-btn"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+            aria-controls="sidebar"
+          >
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <path d="M4 7h16M4 12h16M4 17h16" />
+            </svg>
+          </button>
+
+          <div class="workspace-status" title="WhatsApp Business Cloud API status">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span class="status-label">WABA Connected</span>
+            <span class="status-divider" aria-hidden="true">·</span>
+            <span class="mono status-phone">+91 80 4512 8890</span>
+          </div>
+        </div>
+
+        <div class="topbar-search-wrap">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.3-4.3" />
+          </svg>
+          <input
+            type="search"
+            id="global-search"
+            class="topbar-search"
+            placeholder="Search contacts, companies, leads, or rules…"
+            aria-label="Search workspace"
+            autocomplete="off"
+          />
+        </div>
+
+        <div class="topbar-right">
+          <button type="button" class="commercial-pill" id="topbar-commercial-pill" title="View commercial pricing & pilot calculator">
+            <span class="mono" id="topbar-commercial-text">Pilot ₹25k · ₹12k/mo</span>
+          </button>
+
+          <div class="currency-toggle" id="currency-toggle" role="group" aria-label="Display currency">
+            <button type="button" class="currency-btn active" data-currency="INR" id="currency-inr" aria-pressed="true">INR ₹</button>
+            <button type="button" class="currency-btn" data-currency="USD" id="currency-usd" aria-pressed="false">USD $</button>
+          </div>
+        </div>
+      </header>
+
+      <!-- Active View Container (single <h1> rendered per active view) -->
+      <main id="main-view" class="main-view" tabindex="-1"></main>
+    </div>
+  </div>
+
+  <!-- Modal Portal -->
+  <div id="modal-root"></div>
+
+  <!-- Toast Container -->
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
