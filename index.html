@@ -6,9 +6,23 @@
   <title>Chatterdesk — WhatsApp AI Revenue Agent</title>
   <meta
     name="description"
-    content="Chatterdesk is a calm operational desk for WhatsApp AI revenue teams. Start with a ₹25,000 30-day pilot (1,000 AI conversations), scale on ₹12,000/mo + ₹0.85/extra conversation, and expand with Voice AI, CRM sync, and sales analytics."
+    content="Interactive demo of Chatterdesk — a calm operational desk for WhatsApp AI revenue teams. Explore simulated conversations, pipeline management, broadcasts, playbook guardrails, and INR/USD pilot pricing."
   />
   <meta name="theme-color" content="#0B6E4F" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Chatterdesk" />
+  <meta property="og:title" content="Chatterdesk — WhatsApp AI Revenue Agent (Interactive Demo)" />
+  <meta
+    property="og:description"
+    content="Interactive client-side demo of a WhatsApp AI revenue operations desk: simulated inbox, human handoff, pipeline Kanban, broadcast templates, playbook guardrails, and pilot-to-expansion calculator."
+  />
+  <meta property="og:url" content="https://whatsapp-ai-agent-five-tan.vercel.app" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="Chatterdesk — WhatsApp AI Revenue Agent (Interactive Demo)" />
+  <meta
+    name="twitter:description"
+    content="Interactive browser demo of a WhatsApp AI revenue operations desk with simulated conversations, pipeline, broadcasts, playbook rules, and pricing calculator."
+  />
   <link
     rel="icon"
     type="image/svg+xml"
@@ -63,7 +77,7 @@
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
             <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
           </svg>
-          <span>Live Inbox</span>
+          <span>Inbox</span>
           <span class="nav-badge nav-badge-amber" id="nav-handoff-badge" title="Needs human handoff">2</span>
         </button>
 
@@ -152,11 +166,9 @@
             </svg>
           </button>
 
-          <div class="workspace-status" title="WhatsApp Business Cloud API status">
-            <span class="status-dot" aria-hidden="true"></span>
-            <span class="status-label">WABA Connected</span>
-            <span class="status-divider" aria-hidden="true">·</span>
-            <span class="mono status-phone">+91 80 4512 8890</span>
+          <div class="workspace-status workspace-status-demo" title="Interactive demo using simulated WhatsApp Business API data stored locally in your browser">
+            <span class="status-dot status-dot-demo" aria-hidden="true"></span>
+            <span class="status-label">Demo<span class="status-label-mode"> Mode</span><span class="status-label-detail"> · Simulated WABA</span></span>
           </div>
         </div>
 
@@ -186,6 +198,20 @@
           </div>
         </div>
       </header>
+
+      <!-- Subtle Dismissible Demo Disclosure Strip -->
+      <div class="demo-banner" id="demo-banner" role="note" aria-label="Demo mode notice">
+        <span class="demo-banner-text">
+          <strong>Interactive Demo</strong> · Sample conversations stored locally in your browser (no live WhatsApp Business API connected).
+        </span>
+        <button
+          type="button"
+          class="demo-banner-close"
+          id="demo-banner-dismiss"
+          aria-label="Dismiss demo notice"
+          title="Dismiss notice"
+        >×</button>
+      </div>
 
       <!-- Active View Container (single <h1> rendered per active view) -->
       <main id="main-view" class="main-view" tabindex="-1"></main>

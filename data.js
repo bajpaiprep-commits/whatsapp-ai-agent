@@ -688,7 +688,7 @@
       read: 204,
       replied: 31,
       costInr: 272.8,
-      status: "Live"
+      status: "Simulated"
     }
   ];
 
@@ -758,7 +758,7 @@
       title: "Broadcast Campaigns",
       category: "Capabilities",
       keywords: "broadcast, bulk, template, campaign, whatsapp rate, utility, marketing",
-      response: "You can launch approved Meta marketing and utility broadcasts right from Chatterdesk. Utility messages start near ₹0.14/msg and marketing templates near ₹0.88/msg, with live delivery, read, and reply attribution.",
+      response: "In production, Chatterdesk supports approved Meta marketing and utility broadcasts (indicative rates near ₹0.14/msg utility, ₹0.88/msg marketing) with delivery, read, and reply attribution. This demo simulates those campaign metrics locally.",
       confidence: 88,
       active: true,
       matches: 43
@@ -768,7 +768,7 @@
       title: "Security & DPDP Review",
       category: "Compliance",
       keywords: "dpdp, compliance, privacy, security, encryption, legal, sla",
-      response: "We follow India DPDP principles with encrypted message storage and strict tenant isolation. For custom legal addendums or enterprise SLAs, I'll bring in a human solution architect.",
+      response: "In production deployments, Chatterdesk is designed for India DPDP alignment with encrypted storage and tenant isolation. This interactive demo runs locally in your browser; for custom legal addendums or SLAs, a human solution architect reviews requirements.",
       confidence: 68,
       active: false,
       matches: 19

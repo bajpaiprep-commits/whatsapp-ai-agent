@@ -533,6 +533,7 @@
           <div class="quote-year1" style="margin-bottom:0">
             <div><strong>Commercial Summary:</strong> ${formatMoney(CFG.pilot.priceInr)} for 30 days (1,000 AI convs + setup).</div>
             <div>Post-pilot projection at ${formatNumber(q.convs)} convs/mo: <span class="mono">${formatMoney(q.monthlyTotalInr)}/mo</span></div>
+            <div style="margin-top:4px;font-size:11.5px;color:var(--ink-muted);">Demo note: this request is saved locally in your browser (not emailed or sent to a server).</div>
           </div>
         </form>
       `,
@@ -579,7 +580,7 @@
           state.pilotRequests.unshift(req);
           saveState();
           closeModal();
-          showToast(`Pilot request saved for ${company}`, "emerald");
+          showToast(`Pilot request saved locally for ${company}`, "emerald");
           if (state.activeView === "pricing") render();
         });
       }
@@ -799,14 +800,14 @@
             </div>
 
             <div>
-              <div class="context-title" style="margin-bottom:8px;">Live WhatsApp Preview</div>
+              <div class="context-title" style="margin-bottom:8px;">Simulated WhatsApp Preview</div>
               <div class="phone-frame">
                 <div class="phone-notch" aria-hidden="true"></div>
                 <div class="phone-header">
                   <span class="avatar avatar-emerald" style="width:28px;height:28px;font-size:10px;">CD</span>
                   <div>
                     <div class="phone-header-name">Chatterdesk</div>
-                    <div class="phone-header-sub">Official Business Account</div>
+                    <div class="phone-header-sub">Sample Business Account</div>
                   </div>
                 </div>
                 <div class="phone-bubble" id="cmp-preview-bubble"></div>
@@ -818,7 +819,7 @@
       `,
       footerHtml: `
         <button type="button" class="btn btn-secondary" id="cmp-cancel-btn">Cancel</button>
-        <button type="submit" form="new-campaign-form" class="btn btn-primary">Launch Campaign</button>
+        <button type="submit" form="new-campaign-form" class="btn btn-primary">Simulate Campaign</button>
       `,
       onMount: () => {
         const segEl = document.getElementById("cmp-segment");
@@ -877,13 +878,13 @@
             read,
             replied,
             costInr: Number((seg.count * rateInr).toFixed(2)),
-            status: "Live"
+            status: "Simulated"
           });
 
           saveState();
           closeModal();
           render();
-          showToast(`Campaign launched to ${seg.count.toLocaleString("en-IN")} contacts`, "emerald");
+          showToast(`Simulated campaign added for ${seg.count.toLocaleString("en-IN")} sample contacts`, "emerald");
         });
       }
     });
@@ -1021,8 +1022,8 @@
     container.innerHTML = `
       <div class="inbox-overview-bar">
         <div class="inbox-heading-group">
-          <h1 class="inbox-h1">Live Inbox</h1>
-          <span class="inbox-h1-meta">${counts.ai_active} on AI autopilot · ${counts.needs_human} awaiting human handoff</span>
+          <h1 class="inbox-h1">Inbox</h1>
+          <span class="inbox-h1-meta">${counts.ai_active} on simulated AI autopilot · ${counts.needs_human} awaiting human handoff</span>
         </div>
         <div class="commercial-strip">
           <span><strong>Paid Pilot:</strong> <span class="mono">${pilotStr}</span> / 30d (1,000 AI convs)</span>
@@ -1195,7 +1196,7 @@
                       placeholder="${
                         state.composerMode === "customer"
                           ? "Type a customer message to test AI playbook & guardrails…"
-                          : "Write a WhatsApp reply as agent…"
+                          : "Write a simulated reply as agent…"
                       }"
                       aria-label="Message composer"
                     ></textarea>
@@ -1419,7 +1420,7 @@
           input.placeholder =
             state.composerMode === "customer"
               ? "Type a customer message to test AI playbook & guardrails…"
-              : "Write a WhatsApp reply as agent…";
+              : "Write a simulated reply as agent…";
           input.focus();
         }
         if (sendBtn) {
@@ -1520,7 +1521,7 @@
           saveState();
           render();
           scrollChatToBottom();
-          showToast("Reply sent", "emerald");
+          showToast("Simulated reply added", "emerald");
         }
       });
     }
@@ -1809,7 +1810,7 @@
         <div class="view-header">
           <div>
             <h1 class="view-title">Broadcasts</h1>
-            <p class="view-subtitle">Manage approved WhatsApp templates and launch segmented outbound campaigns with live cost estimates.</p>
+            <p class="view-subtitle">Manage sample WhatsApp templates and simulate segmented outbound campaigns with cost estimates.</p>
           </div>
           <div class="view-actions">
             <button type="button" class="btn btn-primary" id="new-campaign-btn">+ New Campaign</button>
@@ -1844,7 +1845,7 @@
             <div class="panel-header">
               <div>
                 <h2 class="panel-title">Campaign History</h2>
-                <div class="panel-sub">Real-time delivery, read, and reply performance</div>
+                <div class="panel-sub">Simulated delivery, read, and reply metrics (sample data)</div>
               </div>
             </div>
             <div class="table-wrap">
@@ -1870,6 +1871,7 @@
                             const dPct = c.sent ? Math.round((c.delivered / c.sent) * 100) : 0;
                             const rPct = c.delivered ? Math.round((c.read / c.delivered) * 100) : 0;
                             const repPct = c.read ? Math.round((c.replied / c.read) * 100) : 0;
+                            const displayStatus = c.status === "Live" ? "Simulated" : c.status;
                             return `
                               <tr>
                                 <td>
@@ -1882,7 +1884,7 @@
                                 <td class="mono">${rPct}%</td>
                                 <td class="mono">${c.replied} <span style="color:var(--ink-muted);font-size:11px;">(${repPct}%)</span></td>
                                 <td class="mono">${formatMoney(c.costInr, 2)}</td>
-                                <td><span class="badge ${c.status === "Live" ? "badge-emerald" : "badge-neutral"}">${escapeHtml(c.status)}</span></td>
+                                <td><span class="badge ${displayStatus === "Simulated" ? "badge-emerald" : "badge-neutral"}">${escapeHtml(displayStatus)}</span></td>
                               </tr>
                             `;
                           })
@@ -1897,7 +1899,7 @@
             <div class="panel-header">
               <div>
                 <h2 class="panel-title">WhatsApp Templates</h2>
-                <div class="panel-sub">${state.templates.length} templates synced from Meta WABA</div>
+                <div class="panel-sub">${state.templates.length} sample templates (simulated locally)</div>
               </div>
             </div>
             <div class="template-list">
@@ -2057,7 +2059,7 @@
             <section class="panel">
               <div class="panel-header">
                 <div>
-                  <h2 class="panel-title">Live Rule Tester</h2>
+                  <h2 class="panel-title">Interactive Rule Tester</h2>
                   <div class="panel-sub">Test how the agent responds to any phrase</div>
                 </div>
               </div>
@@ -2491,6 +2493,27 @@
     document.getElementById("mobile-menu-btn").addEventListener("click", openMobileSidebar);
     document.getElementById("sidebar-close-btn").addEventListener("click", closeMobileSidebar);
     document.getElementById("sidebar-backdrop").addEventListener("click", closeMobileSidebar);
+
+    const appShell = document.getElementById("app-shell");
+    const demoDismissBtn = document.getElementById("demo-banner-dismiss");
+    const DEMO_BANNER_KEY = "chatterdesk_demo_banner_dismissed";
+    try {
+      if (appShell && sessionStorage.getItem(DEMO_BANNER_KEY) === "1") {
+        appShell.classList.add("demo-banner-hidden");
+      }
+    } catch (_err) {
+      // Ignore storage restrictions
+    }
+    if (demoDismissBtn && appShell) {
+      demoDismissBtn.addEventListener("click", () => {
+        appShell.classList.add("demo-banner-hidden");
+        try {
+          sessionStorage.setItem(DEMO_BANNER_KEY, "1");
+        } catch (_err) {
+          // Ignore storage restrictions
+        }
+      });
+    }
 
     document.getElementById("sidebar-start-pilot-btn").addEventListener("click", () => {
       closeMobileSidebar();
